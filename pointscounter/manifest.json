@@ -1,10 +1,10 @@
 {
-  "name": "Points Counter",
-  "short_name": "Points Counter",
+  "name": "Contador de puntos",
+  "short_name": "Contador de puntos",
   "start_url": "index.html",
   "display": "standalone",
   "background_color": "#ffffff",
-  "theme_color": "#ff4da6",
+  "theme_color": "#2563eb",
   "icons": [
     {
       "src": "icons/icon-192.png",

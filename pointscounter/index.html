@@ -2,61 +2,101 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-  <meta name="description" content="PWA simple para gestionar puntos de participantes y exportar top 10 como imagen">
-  <title>Contador de puntos</title>
-  <link rel="stylesheet" href="style.css">
-  <link rel="manifest" href="manifest.json">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="description" content="Contador de puntos para Loba y Truco, con mesas, ranking y exportación de datos.">
   <meta name="theme-color" content="#2563eb">
+  <title>Contador de puntos</title>
+  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="manifest" href="manifest.json">
 </head>
 <body>
-  <div class="app">
-    <header>
-      <div>
-        <h1>Contador de puntos</h1>
-        <div class="subtitle">Crear participantes, asignar puntos y exportar el top 10 como imagen</div>
-      </div>
+  <main class="app">
+    <header class="app-header">
+      <div><h1>Contador de puntos</h1><p class="subtitle">Loba · Truco · Mesas guardadas</p></div>
+      <button id="homeBtn" class="btn ghost hidden" type="button">Inicio</button>
     </header>
 
-    <section class="card">
-      <div style="display:flex;gap:8px;align-items:center;justify-content:space-between;">
-        <strong>Nuevo participante</strong>
-        <div class="note">Los cambios se guardan localmente</div>
-      </div>
-      <div style="margin-top:8px" class="new-participant">
-        <input id="nameInput" placeholder="Nombre del participante" aria-label="Nombre">
-        <button id="addBtn" class="btn">Agregar</button>
-      </div>
-    </section>
-
-    <section class="card">
-      <div style="display:flex;justify-content:space-between;align-items:center">
-        <strong>Participantes</strong>
-        <div class="note">Toca el nombre para editar. Mantén presionado para eliminar (confirmación).</div>
-      </div>
-      <div id="list" class="list" style="margin-top:10px"></div>
-    </section>
-
-    <section class="card">
-      <div style="display:flex;align-items:center;justify-content:space-between">
-        <div>
-          <strong>Exportar Top 10</strong>
-          <div class="note">Ordenado por puntos (mayor a menor)</div>
-        </div>
-        <div class="export-area">
-          <button id="exportBtn" class="btn">Exportar imagen</button>
+    <section id="homeView" class="view">
+      <div class="welcome card">
+        <h2>¿Qué vamos a jugar?</h2><p>Elegí un juego para empezar o configurá tus mesas.</p>
+        <div class="game-buttons">
+          <button class="game-button loba-button" data-game="loba" type="button"><span class="game-icon">♠</span><strong>Loba</strong><small>De 2 a 6 jugadores</small></button>
+          <button class="game-button truco-button" data-game="truco" type="button"><span class="game-icon">🃏</span><strong>Truco</strong><small>2, 4 o 6 jugadores</small></button>
         </div>
       </div>
+      <div class="home-actions">
+        <button id="manageTablesBtn" class="btn create-tables" type="button">＋ Crear / gestionar mesas</button>
+        <button id="rankingBtn" class="btn ghost create-tables" type="button">🏆 Ranking de victorias</button>
+        <button id="dataBtn" class="btn ghost create-tables" type="button">⇅ Data: importar / exportar JSON</button>
+      </div>
+      <section class="card"><h2>Mesas guardadas</h2><div id="homeTables" class="saved-tables"></div></section>
     </section>
-  </div>
 
+    <section id="tablesView" class="view hidden">
+      <div class="card">
+        <div class="section-heading"><div><h2>Crear mesas</h2><p class="note">Los nombres se guardan en el registro global y se sugieren en otras mesas.</p></div></div>
+        <form id="tableForm">
+          <label for="tableGame">Juego</label><select id="tableGame" required><option value="loba">Loba</option><option value="truco">Truco</option></select>
+          <label for="tableName">Nombre de la mesa</label><input id="tableName" maxlength="40" placeholder="Ej. Familia, amigos..." required>
+          <label for="tableCount">Cantidad de jugadores</label><select id="tableCount" required></select>
+          <div id="playerNameFields" class="player-fields"></div>
+          <button class="btn full-width" type="submit">Guardar mesa</button>
+        </form>
+      </div>
+      <div class="card"><h2>Mesas guardadas</h2><div id="tablesList" class="saved-tables"></div></div>
+      <div class="card"><h2>Registro global de jugadores</h2><p class="note">Se alimenta con los nombres usados en mesas y partidas.</p><div id="globalPlayersList" class="player-chip-list"></div></div>
+    </section>
+
+    <section id="rankingView" class="view hidden">
+      <div class="card">
+        <div class="section-heading"><div><h2>Ranking de victorias</h2><p class="note">Las estadísticas se actualizan al finalizar y registrar cada partida.</p></div></div>
+        <div class="ranking-tabs" role="group" aria-label="Tipo de ranking">
+          <button class="btn small ranking-tab active" data-ranking="general" type="button">General</button>
+          <button class="btn small ranking-tab" data-ranking="loba" type="button">Loba</button>
+          <button class="btn small ranking-tab" data-ranking="truco" type="button">Truco</button>
+        </div>
+        <div id="rankingContent"></div>
+      </div>
+    </section>
+
+    <section id="dataView" class="view hidden">
+      <div class="card">
+        <h2>Importar / exportar datos</h2>
+        <p class="note">El JSON incluye mesas, registro global de jugadores y ranking. Importar reemplaza los datos locales actuales.</p>
+        <div class="data-actions">
+          <button id="exportDataBtn" class="btn full-width" type="button">Exportar JSON</button>
+          <label class="file-picker" for="importFile">Seleccionar JSON para importar</label>
+          <input id="importFile" type="file" accept=".json,application/json">
+          <button id="importDataBtn" class="btn ghost full-width" type="button">Importar archivo seleccionado</button>
+        </div>
+        <p id="dataStatus" class="note" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section id="gameView" class="view hidden">
+      <div class="game-title-row"><div><p class="eyebrow">PARTIDA ACTUAL</p><h2 id="gameTitle">Loba</h2></div><button id="newGameBtn" class="btn ghost" type="button">Nueva partida</button></div>
+      <div id="gameSetup" class="card">
+        <h3 id="setupTitle">Preparar partida</h3><div id="gameTableChoices" class="saved-tables"></div>
+        <div class="separator"><span>O crear partida manual</span></div>
+        <form id="manualGameForm"><label for="manualCount" id="manualCountLabel">Jugadores</label><select id="manualCount" required></select><div id="manualNameFields" class="player-fields"></div><button class="btn full-width" type="submit">Empezar partida</button></form>
+        <button id="defaultTrucoBtn" class="btn ghost full-width hidden" type="button">Jugar por defecto (sin nombres)</button>
+        <div id="teamSetup" class="team-setup hidden"><h3>Armá los equipos para esta partida</h3><p class="note">Podés cambiar las parejas cada vez que jugás, sin modificar la mesa guardada.</p><div id="teamAssignmentFields" class="team-assignment-fields"></div><button id="confirmTeamsBtn" class="btn full-width" type="button">Comenzar partida</button><button id="cancelTeamsBtn" class="btn ghost full-width" type="button">Volver a la configuración</button></div>
+      </div>
+      <div id="scoreboard" class="hidden">
+        <div class="scoreboard-heading"><div><h3 id="scoreboardName">Mesa</h3><p id="scoreboardHint" class="note"></p></div><button id="changePlayersBtn" class="btn ghost" type="button">Cambiar mesa</button></div>
+        <div id="lobaScores" class="player-scores"></div>
+        <div id="trucoScores" class="team-scores hidden">
+          <article class="team-card"><h3>Nosotros</h3><div id="nosotrosNames" class="team-names"></div><div id="nosotrosPoints" class="team-points">0</div><div class="score-controls"><button data-team="nosotros" data-delta="-1" type="button" aria-label="Restar un punto a Nosotros">−</button><button data-team="nosotros" data-delta="1" type="button">+1</button><button data-team="nosotros" data-delta="2" type="button">+2</button><button data-team="nosotros" data-delta="3" type="button">+3</button></div></article>
+          <article class="team-card"><h3>Ellos</h3><div id="ellosNames" class="team-names"></div><div id="ellosPoints" class="team-points">0</div><div class="score-controls"><button data-team="ellos" data-delta="-1" type="button" aria-label="Restar un punto a Ellos">−</button><button data-team="ellos" data-delta="1" type="button">+1</button><button data-team="ellos" data-delta="2" type="button">+2</button><button data-team="ellos" data-delta="3" type="button">+3</button></div></article>
+        </div>
+        <div class="scoreboard-actions"><button id="reorganizeTeamsBtn" class="btn ghost" type="button">Reorganizar equipos</button><button id="finishGameBtn" class="btn" type="button">Finalizar y registrar resultado</button></div>
+        <button id="resetScoreBtn" class="btn ghost full-width reset-button" type="button">Reiniciar puntaje</button>
+      </div>
+    </section>
+    <footer>Los datos se guardan en este dispositivo. Exportá un JSON para trasladarlos a otro.</footer>
+    <datalist id="playerSuggestions"></datalist>
+  </main>
   <script src="app.js"></script>
-
-  <script>
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('service-worker.js');
-    }
-  </script>
-  
+  <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('./service-worker.js').catch(console.error);</script>
 </body>
 </html>

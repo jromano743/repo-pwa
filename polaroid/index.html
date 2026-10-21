@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Polaroid Maker</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+
+</head>
+
+
+<body>
+
+
+    <div class="app">
+
+
+        <!-- =================================================
+         PREVIEW
+    ================================================== -->
+
+        <div class="preview-area">
+
+
+            <div class="polaroid" id="polaroid">
+
+
+                <div class="photo-window" id="photoWindow">
+
+
+                    <div class="placeholder" id="placeholder">
+                        Cargá una imagen
+                    </div>
+
+
+                    <img id="photo">
+
+
+                </div>
+
+
+                <div class="polaroid-text" id="polaroidText"></div>
+
+
+            </div>
+
+
+        </div>
+
+
+        <!-- =================================================
+         CONTROLES
+    ================================================== -->
+
+        <aside class="controls">
+
+
+            <h1>
+                Polaroid Maker
+            </h1>
+
+
+            <p class="subtitle">
+                Ajustá la foto y personalizá tu Polaroid.
+            </p>
+
+
+            <!-- =================================================
+             UPLOAD
+        ================================================== -->
+
+            <label class="upload">
+
+                📷 Cargar imagen
+
+                <input type="file" id="fileInput" accept="image/*">
+
+            </label>
+
+
+            <!-- =================================================
+             FOTOGRAFÍA
+        ================================================== -->
+
+            <div class="section">
+
+
+                <div class="section-title">
+                    Fotografía
+                </div>
+
+
+                <div class="photo-controls">
+
+
+                    <div class="control">
+
+                        <label>
+
+                            Zoom
+
+                            <span id="zoomValue">
+                                100%
+                            </span>
+
+                        </label>
+
+
+                        <input type="range" id="zoom" min="10" max="400" value="100">
+
+                    </div>
+
+
+                    <div class="control">
+
+                        <label>
+
+                            Rotación
+
+                            <span id="rotationValue">
+                                0°
+                            </span>
+
+                        </label>
+
+
+                        <input type="range" id="rotation" min="-180" max="180" value="0">
+
+                    </div>
+
+
+                    <div class="control">
+
+                        <label>
+
+                            Posición X
+
+                            <span id="posXValue">
+                                0
+                            </span>
+
+                        </label>
+
+
+                        <input type="range" id="posX" min="-500" max="500" value="0">
+
+                    </div>
+
+
+                    <div class="control">
+
+                        <label>
+
+                            Posición Y
+
+                            <span id="posYValue">
+                                0
+                            </span>
+
+                        </label>
+
+
+                        <input type="range" id="posY" min="-500" max="500" value="0">
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+            <!-- =================================================
+             MARCO
+        ================================================== -->
+
+            <div class="section">
+
+
+                <div class="section-title">
+                    Marco
+                </div>
+
+
+                <div class="frame-controls">
+
+
+                    <div class="control">
+
+                        <label>
+                            Color
+                        </label>
+
+
+                        <input type="color" id="frameColor" value="#f8f7f2">
+
+                    </div>
+
+
+                    <div class="control">
+
+                        <label>
+
+                            Relieve
+
+                            <span id="reliefValue">
+                                25%
+                            </span>
+
+                        </label>
+
+
+                        <input type="range" id="relief" min="0" max="100" value="25">
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+            <!-- =================================================
+             TEXTO
+        ================================================== -->
+
+            <div class="section">
+
+
+                <div class="section-title">
+                    Texto
+                </div>
+
+
+                <div class="control">
+
+
+                    <label>
+
+                        Texto
+
+                        <span id="textCount">
+                            0 / 100
+                        </span>
+
+                    </label>
+
+
+                    <textarea id="textInput" maxlength="100" placeholder="Escribí algo..."></textarea>
+
+
+                </div>
+
+
+                <div class="text-options">
+
+
+                    <div class="control">
+
+                        <label>
+
+                            Tamaño
+
+                            <span id="textSizeValue">
+                                20px
+                            </span>
+
+                        </label>
+
+
+                        <input type="range" id="textSize" min="10" max="40" value="20">
+
+                    </div>
+
+
+                    <div class="control">
+
+                        <label>
+                            Color
+                        </label>
+
+
+                        <input type="color" id="textColor" value="#222222">
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+            <!-- =================================================
+             BOTONES
+        ================================================== -->
+
+            <div class="buttons">
+
+
+                <button id="download" disabled>
+                    Descargar PNG
+                </button>
+
+
+                <button id="reset">
+                    Restablecer
+                </button>
+
+
+            </div>
+
+
+            <div class="hint">
+
+                También podés arrastrar la foto directamente
+                dentro del marco.
+
+            </div>
+
+
+        </aside>
+
+
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('service-worker.js');
+        }
+    </script>
+
+</body>
+
+</html>

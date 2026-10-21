@@ -1,208 +1,677 @@
-/* Mobile-first responsive CSS con estilos del segundo archivo */
-:root {
-    --bg: #f0f2f5;
-    --card: #ffffff;
-    --primary: #4CAF50;
-    --primary-dark: #3e9c43;
-    --primary-active: #144917;
-    --border: #ddd;
-    --muted: #444;
-    --glass: rgba(0,0,0,0.03); /* ligero efecto glass, adaptado */
-}
+ :root {
+   --bg: #f0f2f5;
+   --card: #fff;
+   --primary: #4caf50;
+   --primary-dark: #388e3c;
+   --border: #d9dee5;
+   --muted: #647084;
+   --glass: #f7f8fa;
+   --text: #252b35;
+   --danger: #c0392b;
+   --blue: #2563eb;
+ }
 
-* {
-    box-sizing: border-box;
-}
+ * {
+   box-sizing: border-box;
+ }
 
-html,
-body {
-    height: 100%;
-}
+ html {
+   min-height: 100%;
+ }
 
-body {
-    margin: 0;
-    padding: 30px;
-    font-family: "Segoe UI", Roboto, sans-serif;
-    color: #333;
-    background: var(--bg);
-    display: flex;
-    align-items: stretch;
-}
+ body {
+   margin: 0;
+   padding: 20px;
+   min-height: 100vh;
+   font-family: "Segoe UI", Roboto, sans-serif;
+   color: var(--text);
+   background: var(--bg);
+ }
 
-.app {
-    width: 100%;
-    max-width: 950px;
-    margin: 0 auto;
-    padding: 25px 30px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    min-height: 100vh;
-    background: var(--card);
-    border-radius: 12px;
-    box-shadow: 0 8px 18px rgba(0,0,0,0.08);
-}
+ button,
+ input,
+ select {
+   font: inherit;
+ }
 
-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-}
+ button {
+   touch-action: manipulation;
+ }
 
-h1 {
-    font-size: 1.4rem;
-    margin: 0 0 25px 0;
-    text-align: center;
-    font-weight: 600;
-    color: #333;
-}
+ .app {
+   width: 100%;
+   max-width: 900px;
+   min-height: calc(100vh - 40px);
+   margin: 0 auto;
+   padding: 24px;
+   display: flex;
+   flex-direction: column;
+   gap: 16px;
+   background: var(--card);
+   border-radius: 16px;
+   box-shadow: 0 8px 24px #0000000d;
+ }
 
-.subtitle {
-    font-size: 0.78rem;
-    color: var(--muted);
-}
+ .app-header,
+ .section-heading,
+ .game-title-row,
+ .scoreboard-heading {
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   gap: 12px;
+ }
 
-.card {
-    background: var(--card);
-    padding: 12px;
-    border-radius: 12px;
-    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
-}
+ h1 {
+   margin: 0;
+   font-size: 1.55rem;
+   font-weight: 700;
+ }
 
-/* form */
-.new-participant {
-    display: flex;
-    gap: 8px;
-}
+ h2,
+ h3 {
+   margin: 0 0 8px;
+ }
 
-.new-participant input {
-    flex: 1;
-    padding: 10px 12px;
-    border-radius: 6px;
-    border: 1px solid var(--border);
-    background: transparent;
-    color: inherit;
-    font-size: 15px;
-}
+ h2 {
+   font-size: 1.2rem;
+ }
 
-.btn {
-    appearance: none;
-    border: 0;
-    padding: 12px 20px;
-    border-radius: 6px;
-    background: var(--primary);
-    color: #fff;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background 0.2s ease;
-}
+ h3 {
+   font-size: 1.05rem;
+ }
 
-.btn:hover {
-    background: var(--primary-dark);
-}
+ p {
+   margin: 6px 0 0;
+ }
 
-.btn.ghost {
-    background: transparent;
-    border: 1px solid var(--border);
-    color: var(--muted);
-}
+ .subtitle,
+ .note,
+ .eyebrow {
+   color: var(--muted);
+   font-size: .84rem;
+ }
 
-/* participants list */
-.list {
-    display: grid;
-    gap: 8px;
-    margin-top: 8px;
-}
+ .eyebrow {
+   letter-spacing: .12em;
+   font-weight: 800;
+   margin: 0 0 4px;
+   font-size: .7rem;
+ }
 
-.row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 10px;
-    border-radius: 8px;
-    background: var(--glass);
-    border: 1px solid var(--border);
-}
+ .card {
+   padding: 18px;
+   border: 1px solid #e7eaf0;
+   border-radius: 14px;
+   background: var(--card);
+   box-shadow: 0 4px 14px #00000008;
+ }
 
-.left {
-    display: flex;
-    gap: 12px;
-    align-items: center;
-}
+ .view {
+   display: flex;
+   flex-direction: column;
+   gap: 16px;
+ }
 
-.avatar {
-    width: 56px;
-    height: 56px;
-    border-radius: 8px;
-    display: grid;
-    place-items: center;
-    background: #fff;
-    font-weight: 700;
-    border: 1px solid var(--border);
-}
+ .hidden {
+   display: none !important;
+ }
 
-.name {
-    font-size: 0.95rem;
-}
+ .welcome {
+   padding: clamp(20px, 5vw, 36px);
+ }
 
-.points {
-    font-weight: 700;
-    font-size: 1rem;
-}
+ .welcome>p {
+   color: var(--muted);
+   margin-bottom: 22px;
+ }
 
-.controls {
-    display: flex;
-    gap: 6px;
-    flex-wrap: wrap;
-}
+ .game-buttons {
+   display: grid;
+   grid-template-columns: repeat(2, minmax(0, 1fr));
+   gap: 14px;
+ }
 
-.controls button {
-    min-width: 44px;
-    padding: 8px;
-    border-radius: 6px;
-    font-weight: 700;
-    cursor: pointer;
-}
+ .game-button {
+   min-height: 150px;
+   display: flex;
+   flex-direction: column;
+   justify-content: center;
+   align-items: center;
+   gap: 8px;
+   border: 2px solid transparent;
+   border-radius: 14px;
+   color: white;
+   cursor: pointer;
+   transition: transform .15s, filter .15s;
+ }
 
-.small {
-    padding: 6px 8px;
-    font-size: 0.95rem;
-}
+ .game-button:hover {
+   filter: brightness(.97);
+   transform: translateY(-2px);
+ }
 
-/* export area */
-.export-area {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-    justify-content: space-between;
-}
+ .loba-button {
+   background: #237b4b;
+ }
 
-.note {
-    font-size: 0.82rem;
-    color: var(--muted);
-}
+ .truco-button {
+   background: #2859b8;
+ }
 
-/* responsive */
-@media(min-width:720px) {
-    h1 {
-        font-size: 1.6rem;
-    }
+ .game-button strong {
+   font-size: 1.35rem;
+ }
 
-    .avatar {
-        width: 70px;
-        height: 70px;
-    }
+ .game-button small {
+   opacity: .9;
+ }
 
-    .btn {
-        padding: 14px 22px;
-    }
-}
+ .game-icon {
+   font-size: 2rem;
+ }
 
-footer {
-    margin-top: auto;
-    color: var(--muted);
-    font-size: 0.78rem;
-    text-align: center;
-    padding: 8px;
-}
+ .btn {
+   appearance: none;
+   border: 0;
+   border-radius: 8px;
+   padding: 11px 16px;
+   background: var(--primary);
+   color: #fff;
+   font-weight: 700;
+   cursor: pointer;
+   transition: background .15s;
+ }
+
+ .btn:hover {
+   background: var(--primary-dark);
+ }
+
+ .btn:focus-visible,
+ button:focus-visible,
+ input:focus-visible,
+ select:focus-visible {
+   outline: 3px solid #7aa7ff;
+   outline-offset: 2px;
+ }
+
+ .btn.ghost {
+   background: #fff;
+   border: 1px solid var(--border);
+   color: #374151;
+ }
+
+ .btn.ghost:hover {
+   background: #f3f5f8;
+ }
+
+ .btn.danger {
+   background: #fff0ef;
+   color: var(--danger);
+   border: 1px solid #f2cbc7;
+ }
+
+ .btn.small {
+   padding: 8px 10px;
+   font-size: .82rem;
+ }
+
+ .full-width,
+ .create-tables {
+   width: 100%;
+ }
+
+ .create-tables {
+   padding: 15px;
+ }
+
+ label {
+   display: block;
+   font-size: .9rem;
+   font-weight: 650;
+   margin: 12px 0 6px;
+ }
+
+ input,
+ select {
+   width: 100%;
+   min-height: 44px;
+   padding: 10px 12px;
+   border: 1px solid var(--border);
+   border-radius: 8px;
+   background: #fff;
+   color: var(--text);
+ }
+
+ .player-fields {
+   display: grid;
+   grid-template-columns: repeat(2, minmax(0, 1fr));
+   gap: 0 12px;
+   margin: 4px 0 14px;
+ }
+
+ .player-name-field {
+   min-width: 0;
+   font-size: .8rem;
+ }
+
+ .player-name-field input {
+   margin-top: 4px;
+   font-weight: 400;
+ }
+
+ .saved-tables {
+   display: grid;
+   gap: 10px;
+   margin-top: 12px;
+ }
+
+ .saved-table {
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   gap: 12px;
+   padding: 12px;
+   border: 1px solid var(--border);
+   border-radius: 10px;
+   background: var(--glass);
+ }
+
+ .saved-table-info {
+   display: grid;
+   gap: 4px;
+   min-width: 0;
+ }
+
+ .saved-table-info span,
+ .saved-table-info small {
+   color: var(--muted);
+   font-size: .82rem;
+   overflow-wrap: anywhere;
+ }
+
+ .table-actions {
+   display: flex;
+   flex-wrap: wrap;
+   justify-content: flex-end;
+   gap: 6px;
+ }
+
+ .empty-state {
+   color: var(--muted);
+   font-size: .9rem;
+   line-height: 1.5;
+ }
+
+ .separator {
+   display: flex;
+   align-items: center;
+   gap: 12px;
+   margin: 20px 0 8px;
+   color: var(--muted);
+   font-size: .82rem;
+ }
+
+ .separator::before,
+ .separator::after {
+   content: "";
+   height: 1px;
+   flex: 1;
+   background: var(--border);
+ }
+
+ .scoreboard-heading {
+   margin-bottom: 12px;
+ }
+
+ .player-scores {
+   display: grid;
+   gap: 10px;
+ }
+
+ .score-card {
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   gap: 12px;
+   padding: 14px;
+   border: 1px solid var(--border);
+   border-radius: 12px;
+   background: #fff;
+ }
+
+ .score-person {
+   display: flex;
+   flex-direction: column;
+   gap: 4px;
+   min-width: 0;
+   overflow-wrap: anywhere;
+ }
+
+ .score-value {
+   font-size: 1.15rem;
+   font-weight: 800;
+ }
+
+ .eliminated {
+   background: #e5e7eb;
+   color: #626a76;
+   border-color: #d1d5db;
+ }
+
+ .eliminated .score-value {
+   color: #626a76;
+ }
+
+ .eliminated-label {
+   color: #6b7280;
+   font-size: .7rem;
+   font-weight: 900;
+   letter-spacing: .08em;
+ }
+
+ .score-controls {
+   display: flex;
+   flex-wrap: wrap;
+   justify-content: flex-end;
+   gap: 6px;
+ }
+
+ .score-controls button {
+   min-width: 42px;
+   min-height: 42px;
+   padding: 7px 9px;
+   border: 1px solid #cfd8e3;
+   border-radius: 8px;
+   background: #f8fafc;
+   color: #263244;
+   font-weight: 800;
+   cursor: pointer;
+ }
+
+ .score-controls button:hover:not(:disabled) {
+   background: #e8f0ff;
+ }
+
+ .score-controls button:disabled {
+   opacity: .35;
+   cursor: not-allowed;
+ }
+
+ .score-controls .recover-btn {
+   background: #fff;
+   border-color: #a6b6d0;
+   font-size: .78rem;
+ }
+
+ .team-scores {
+   display: grid;
+   grid-template-columns: repeat(2, minmax(0, 1fr));
+   gap: 14px;
+ }
+
+ .team-card {
+   min-width: 0;
+   text-align: center;
+   padding: 22px 14px;
+   border: 1px solid var(--border);
+   border-radius: 14px;
+   background: var(--glass);
+ }
+
+ .team-card h3 {
+   font-size: 1.2rem;
+ }
+
+ .team-names {
+   min-height: 24px;
+   color: var(--muted);
+   overflow-wrap: anywhere;
+ }
+
+ .team-points {
+   margin: 12px 0 16px;
+   font-size: clamp(2.4rem, 8vw, 3.5rem);
+   line-height: 1;
+   font-weight: 800;
+ }
+
+ .team-card .score-controls {
+   justify-content: center;
+ }
+
+ .reset-button {
+   margin-top: 12px;
+ }
+
+ footer {
+   margin-top: auto;
+   padding-top: 8px;
+   color: var(--muted);
+   text-align: center;
+   font-size: .78rem;
+ }
+
+ @media (max-width: 640px) {
+   body {
+     padding: 0;
+     background: var(--card);
+   }
+
+   .app {
+     min-height: 100vh;
+     padding: max(16px, env(safe-area-inset-top)) 14px max(16px, env(safe-area-inset-bottom));
+     border-radius: 0;
+     box-shadow: none;
+     gap: 14px;
+   }
+
+   h1 {
+     font-size: 1.3rem;
+   }
+
+   .card {
+     padding: 14px;
+   }
+
+   .game-button {
+     min-height: 128px;
+   }
+
+   .saved-table {
+     align-items: flex-start;
+     flex-direction: column;
+   }
+
+   .table-actions {
+     justify-content: flex-start;
+     width: 100%;
+   }
+
+   .score-card {
+     align-items: stretch;
+     flex-direction: column;
+   }
+
+   .score-controls {
+     justify-content: flex-start;
+   }
+
+   .score-controls button {
+     flex: 1 1 42px;
+   }
+
+   .team-scores {
+     gap: 8px;
+   }
+
+   .team-card {
+     padding: 18px 8px;
+   }
+
+   .team-card .score-controls button {
+     flex: 1 1 35px;
+     min-width: 35px;
+     padding: 6px;
+   }
+ }
+
+ @media (max-width: 380px) {
+   .game-buttons {
+     grid-template-columns: 1fr;
+   }
+
+   .game-button {
+     min-height: 110px;
+   }
+
+   .player-fields {
+     grid-template-columns: 1fr;
+   }
+
+   .app-header {
+     align-items: flex-start;
+   }
+
+   .game-title-row {
+     align-items: flex-start;
+   }
+ }
+
+
+ .home-actions {
+   display: grid;
+   gap: 10px;
+ }
+
+ .home-actions .create-tables {
+   margin: 0;
+ }
+
+ .ranking-tabs {
+   display: flex;
+   flex-wrap: wrap;
+   gap: 8px;
+   margin: 16px 0;
+ }
+
+ .ranking-tab.active {
+   background: var(--primary-dark);
+   color: #fff;
+ }
+
+ .table-scroll {
+   width: 100%;
+   overflow-x: auto;
+ }
+
+ .ranking-table {
+   width: 100%;
+   border-collapse: collapse;
+   font-size: .9rem;
+ }
+
+ .ranking-table th,
+ .ranking-table td {
+   padding: 11px 9px;
+   border-bottom: 1px solid var(--border);
+   text-align: left;
+   white-space: nowrap;
+ }
+
+ .ranking-table th {
+   color: var(--muted);
+   font-size: .78rem;
+   text-transform: uppercase;
+   letter-spacing: .04em;
+ }
+
+ .data-actions {
+   display: grid;
+   gap: 10px;
+   margin-top: 18px;
+ }
+
+ #importFile {
+   min-height: auto;
+   padding: 10px;
+ }
+
+ .file-picker {
+   margin: 0;
+   padding: 10px 12px;
+   border: 1px dashed var(--border);
+   border-radius: 8px;
+   text-align: center;
+   color: var(--muted);
+   font-weight: 500;
+ }
+
+ .player-chip-list {
+   display: flex;
+   flex-wrap: wrap;
+   gap: 8px;
+   margin-top: 12px;
+ }
+
+ .player-chip {
+   padding: 6px 10px;
+   border: 1px solid var(--border);
+   border-radius: 999px;
+   background: var(--glass);
+   font-size: .85rem;
+ }
+
+ .team-setup {
+   margin-top: 18px;
+   padding-top: 16px;
+   border-top: 1px solid var(--border);
+ }
+
+ .team-assignment-fields {
+   display: grid;
+   gap: 8px;
+   margin: 14px 0;
+ }
+
+ .team-assignment-row {
+   display: grid;
+   grid-template-columns: minmax(0, 1fr) minmax(140px, .8fr);
+   align-items: center;
+   gap: 12px;
+   margin: 0;
+   padding: 10px;
+   border: 1px solid var(--border);
+   border-radius: 8px;
+ }
+
+ .team-assignment-row select {
+   min-height: 40px;
+ }
+
+ .scoreboard-actions {
+   display: grid;
+   grid-template-columns: repeat(2, minmax(0, 1fr));
+   gap: 10px;
+   margin-top: 14px;
+ }
+
+ .scoreboard-actions button {
+   min-height: 44px;
+ }
+
+ @media (max-width: 480px) {
+   .scoreboard-actions {
+     grid-template-columns: 1fr;
+   }
+
+   .team-assignment-row {
+     grid-template-columns: minmax(0, 1fr) minmax(115px, .8fr);
+     gap: 8px;
+   }
+
+   .ranking-table th,
+   .ranking-table td {
+     padding: 9px 7px;
+   }
+ }
