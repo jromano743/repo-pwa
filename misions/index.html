@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#121212">
+  <meta name="description" content="Organizá tus misiones diarias y ganá experiencia.">
+  <title>Task RPG</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="manifest" href="./manifest.json">
+</head>
+<body>
+<main class="container">
+  <header class="app-header">
+    <div><p class="eyebrow">TU AVENTURA</p><h1>⚔️ Task RPG</h1></div>
+    <button id="dataMenuBtn" class="icon-button" type="button" aria-label="Importar y exportar" title="Importar / exportar">⋯</button>
+  </header>
+
+  <section class="hud" aria-label="Progreso del jugador">
+    <div class="hud-top">
+      <div class="stat"><span class="stat-icon">✨</span><span class="stat-label">XP</span><strong id="xp">0</strong></div>
+      <div class="stat"><span class="stat-icon">💰</span><span class="stat-label">Monedas</span><strong id="coins">0</strong></div>
+      <div class="stat"><span class="stat-icon">💀</span><span class="stat-label">Fallos</span><strong id="fails">0</strong></div>
+      <div class="stat"><span class="stat-icon">🔥</span><span class="stat-label">Racha</span><strong id="streak">0</strong></div>
+      <div class="stat"><span class="stat-icon">🏅</span><span class="stat-label">Nivel</span><strong id="level">1</strong></div>
+    </div>
+    <div class="xp-meta"><span>Progreso al siguiente nivel</span><span id="xpLabel">0 / 10 XP</span></div>
+    <div class="xp-bar"><div id="xpFill" class="xp-fill"></div></div>
+  </section>
+
+  <section class="add-panel">
+    <label class="sr-only" for="taskText">Descripción de la misión</label>
+    <textarea id="taskText" rows="2" maxlength="500" placeholder="¿Qué misión vas a completar?"></textarea>
+    <div class="add-controls">
+      <label class="checkbox"><input type="checkbox" id="isDaily"><span class="checkmark"></span> Misión diaria</label>
+      <button id="addTaskBtn" class="primary-button" type="button">＋ Agregar misión</button>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-header"><div><span class="section-icon">📅</span><div><h2>Diarias</h2><p>Se renuevan cada día</p></div></div><span id="dailyCount" class="count-pill">0</span></div>
+    <div id="dailyList" class="task-list"></div>
+    <p id="dailyEmpty" class="empty-state">No tenés misiones diarias. ¡Agregá una!</p>
+  </section>
+
+  <section class="section">
+    <div class="section-header"><div><span class="section-icon">📌</span><div><h2>Misiones</h2><p>Objetivos sin fecha de renovación</p></div></div><span id="taskCount" class="count-pill">0</span></div>
+    <div id="taskList" class="task-list"></div>
+    <p id="taskEmpty" class="empty-state">No hay misiones pendientes.</p>
+  </section>
+
+  <section class="section shop-section">
+    <div class="section-header"><div><span class="section-icon">🛒</span><div><h2>Tienda</h2><p>Canjeá tus monedas</p></div></div><button id="addShopBtn" class="secondary-button" type="button">＋ Item</button></div>
+    <div id="shop" class="shop-list"></div>
+  </section>
+  <footer>Tu progreso se guarda automáticamente en este dispositivo.</footer>
+</main>
+
+<dialog id="taskDialog" class="dialog">
+  <form id="taskForm">
+    <div class="dialog-heading"><div><p class="eyebrow">GESTIÓN DE MISIÓN</p><h2 id="taskDialogTitle">Editar misión</h2></div><button class="close-button" type="button" data-close>×</button></div>
+    <label for="editTaskText">Descripción</label><textarea id="editTaskText" rows="3" maxlength="500" required></textarea>
+    <label class="checkbox dialog-checkbox"><input type="checkbox" id="editTaskDaily"><span class="checkmark"></span> Es una misión diaria</label>
+    <div class="dialog-actions"><button id="deleteTaskBtn" class="danger-button" type="button">Eliminar</button><button class="primary-button" type="submit">Guardar</button></div>
+  </form>
+</dialog>
+
+<dialog id="shopDialog" class="dialog">
+  <form id="shopForm">
+    <div class="dialog-heading"><div><p class="eyebrow">TIENDA</p><h2 id="shopDialogTitle">Nuevo artículo</h2></div><button class="close-button" type="button" data-close>×</button></div>
+    <label for="shopName">Nombre</label><input id="shopName" maxlength="80" required placeholder="Ej. Una hora de descanso">
+    <label for="shopCost">Costo en monedas</label><input id="shopCost" type="number" min="1" step="1" required>
+    <label for="shopEffect">Recompensa</label>
+    <select id="shopEffect"><option value="custom">Recompensa personalizada</option><option value="xp">+5 XP</option><option value="coins">+100 monedas</option><option value="fail">Eliminar 1 fallo</option></select>
+    <div class="dialog-actions"><button id="deleteShopBtn" class="danger-button" type="button">Eliminar</button><button class="primary-button" type="submit">Guardar</button></div>
+  </form>
+</dialog>
+
+<dialog id="dataDialog" class="dialog">
+  <form method="dialog">
+    <div class="dialog-heading"><div><p class="eyebrow">RESPALDO</p><h2>Importar / exportar</h2></div><button class="close-button" type="button" data-close>×</button></div>
+    <p class="dialog-note">El archivo incluye misiones, progreso, monedas, racha y artículos de la tienda. Importar reemplaza los datos actuales.</p>
+    <button id="exportBtn" class="primary-button full-button" type="button">⇩ Exportar JSON</button>
+    <label class="file-label" for="importFile">Seleccionar respaldo JSON</label><input id="importFile" type="file" accept=".json,application/json">
+    <button id="importBtn" class="secondary-button full-button" type="button">Importar respaldo</button>
+    <p id="dataStatus" class="status-message" aria-live="polite"></p>
+  </form>
+</dialog>
+<script src="./app.js"></script>
+<script>if('serviceWorker' in navigator) navigator.serviceWorker.register('./service-worker.js').catch(console.error);</script>
+</body>
+</html>
